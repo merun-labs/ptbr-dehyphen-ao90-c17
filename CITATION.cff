@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this artifact or preprint, please cite it as below."
+title: "Deterministic UTF-8 Post-OCR Dehyphenation and AO90 Normalization in Brazilian Portuguese via Zero-Malloc ISO C17 and Z3"
+version: "1.0.0"
+date-released: "2026-12-29"
+license: "MIT"
+repository-code: "https://github.com/merun-labs/ptbr-dehyphen-ao90-c17"
+authors:
+  - family-names: "Morbeck"
+    given-names: "R."
+    orcid: "https://orcid.org/0009-0009-8291-4263"
+    affiliation: "Merun Labs, Brasília, DF, Brazil"
+keywords:
+  - "Post-OCR Normalization"
+  - "Dehyphenation"
+  - "AO90 Portuguese Orthography"
+  - "UTF-8 Automata"
+  - "Z3 SMT"
+  - "ISO C17"

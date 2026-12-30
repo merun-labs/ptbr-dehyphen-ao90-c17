@@ -1,0 +1,18 @@
+AO90_SUITE=24/24 CAP_GUARD=1 FUZZ_L2=10000/10000
+PARITY_OK in_bytes=136125 out_bytes=128625 joins=1875 keeps=3000 doubles=750 fnv64=0x1c0b6f6b8b14f0be
+ABBA r=01 base_ns=9605.20 cand_ns=2275.31 ratio=4.2215
+ABBA r=02 base_ns=9567.99 cand_ns=2177.53 ratio=4.3940
+ABBA r=03 base_ns=9414.25 cand_ns=2160.43 ratio=4.3576
+ABBA r=04 base_ns=9433.21 cand_ns=2171.02 ratio=4.3450
+ABBA r=05 base_ns=9521.69 cand_ns=2153.41 ratio=4.4217
+ABBA r=06 base_ns=9672.03 cand_ns=2190.25 ratio=4.4159
+ABBA r=07 base_ns=9523.84 cand_ns=2175.00 ratio=4.3788
+ABBA r=08 base_ns=9486.39 cand_ns=2149.19 ratio=4.4139
+ABBA r=09 base_ns=9509.31 cand_ns=2185.05 ratio=4.3520
+ABBA r=10 base_ns=9443.04 cand_ns=2157.72 ratio=4.3764
+ABBA r=11 base_ns=9462.93 cand_ns=2150.26 ratio=4.4008
+ABBA r=12 base_ns=9522.14 cand_ns=2284.63 ratio=4.1679
+ABBA r=13 base_ns=9593.48 cand_ns=2172.07 ratio=4.4167
+ABBA r=14 base_ns=9552.00 cand_ns=2241.58 ratio=4.2613
+ABBA r=15 base_ns=9445.30 cand_ns=2181.23 ratio=4.3303
+SINK=0x0000000000000000

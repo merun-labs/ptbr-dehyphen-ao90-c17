@@ -1,0 +1,8 @@
+Z3_VERSION=5.5.0 ELAPSED_MS=28.8
+  P1 | SAT   | Blind hyphen strip corrupts AO90    | vowel 'o'+'o' requires KEEP_HYPHEN (1), naive strips to JOIN (0)
+  P2 | SAT   | Missing AO90 r/s doubling defect    | right[0]='r' requires DOUBLE_RS (2), naive produces wrong phonetic join
+  P3 | UNSAT | AO90 vowel-prefix rule disjointness | KEEP ({h, lv}) and DOUBLE ({r, s}) are strictly disjoint
+  P4 | UNSAT | AO90 sub-/inter- rule completeness  | Exact KEEP on {b,h,r} for sub- and {h,r} for r-ending prefixes
+  P5 | UNSAT | Non-expanding buffer & stem reset   | out_len <= in_len & in_word=0 isolates chained compound stems
+  P6 | UNSAT | UTF-8/ASCII case-fold idempotence   | ASCII & UTF-8 0xC3 0x80..0x9E folds are strictly idempotent
+Z3_SUITE_PASS=6/6 (2 SAT + 4 UNSAT)

@@ -1,0 +1,127 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[en]{merun_paper}
+
+\papercode{ZND-21}
+\paperversion{v1.0}
+\paperdate{December 29, 2026}
+\paperdoi{Artifact v1.0 $\cdot$ ORCID: 0009-0009-8291-4263}
+\papersubtitle{Public AO90 Base XVI UTF-8 Automaton, Tonic vs.\ Unstressed Prefix Separation, \texttt{Z3} Buffer Proof, and Cross-OS ABBA}
+
+\begin{document}
+\emergencystretch=2.5em
+\setlength{\intextsep}{4pt}\setlength{\textfloatsep}{5pt}\setlength{\parskip}{3pt}
+
+\makepapertitle
+  {Deterministic UTF-8 Post-OCR Dehyphenation and \texttt{AO90} Normalization in Brazilian Portuguese via Zero-Malloc ISO C17 and \texttt{Z3}}
+  {Post-OCR Normalization, Dehyphenation, AO90 Portuguese Orthography, UTF-8 Automata, Z3 SMT, ISO C17}
+  {Line-wrap hyphens in digitized Brazilian public archives induce systematic post-OCR errors: blind regex deletion (\texttt{s/-\textbackslash n//}) destroys legitimate \texttt{AO90} compounds (\emph{micro-ondas}, \emph{anti-higi\^enico}, \emph{auto-\^onibus}), omits case-preserving vowel+\texttt{r}/\texttt{s} assimilation (\emph{autorretrato}, \emph{AUTORRETRATO}), corrupts chained multi-hyphen wraps (\emph{ex-vice-presidente}), and ASCII-only rules conflate tonic accented prefixes (\emph{pr\'e-escola}) with unstressed syllabic wraps (\emph{promover}). We present a zero-malloc, Zero-FP ISO C17 UTF-8 dehyphenator governed exclusively by open, public \texttt{AO90} Base~XVI rules ($41$ canonical UTF-8 prefix stems via exact binary search) operating in a single non-expanding pass with fail-closed capacity checking. Six \texttt{Z3 5.5.0} proofs (\texttt{2 SAT + 4 UNSAT}) exhibit blind-stripping failures and certify rule disjointness, \texttt{sub-}/\texttt{inter-} completeness, non-expanding buffer safety with chained-stem isolation ($\text{out\_len} \le \text{in\_len}$), and UTF-8 case-fold idempotence. Six-class \texttt{ISA Gate v1.2} certifies \textbf{\texttt{0 FP/FMA/DIV/CHK/ABI/EVEX}} on \texttt{MSVC 19.50} and \texttt{GCC 13.3.0} (\texttt{FNV-64 = 0x1c0b6f6b8b14f0be}). All \texttt{24/24} UTF-8 \texttt{AO90} tests and \texttt{10,000} canary-guarded fuzz streams pass; on a $132.93\,\text{KiB}$ corpus ($r=15$, Core~2), our TU achieves \textbf{$4.38\times$} on MSVC ($9{,}521.7\to 2{,}175.0\,\text{ns/KiB}$, $\approx 449\,\text{MiB/s}$, $\text{rIQR}=1.91\%$) and \textbf{$4.69\times$} on GCC ($9{,}429.9\to 1{,}988.7\,\text{ns/KiB}$, $\approx 491\,\text{MiB/s}$, $\text{rIQR}=3.60\%$).}
+  {H\'ifens de quebra de linha em acervos p\'ublicos brasileiros digitalizados provocam corrup\c{c}\~ao sistem\'atica p\'os-OCR: a remo\c{c}\~ao cega por express\~ao regular destr\'oi compostos leg\'itimos do \texttt{AO90} (\emph{micro-ondas}, \emph{anti-higi\^enico}, \emph{auto-\^onibus}), omite a dobra fon\'etica de \texttt{r}/\texttt{s} com preserva\c{c}\~ao de caixa (\emph{autorretrato}, \emph{AUTORRETRATO}), corrompe compostos encadeados (\emph{ex-vice-presidente}) e regras restritas a ASCII confundem prefixos t\^onicos acentuados (\emph{pr\'e-escola}) com quebras sil\'abicas \'atonas (\emph{promover}). Apresentamos um deshifenizador UTF-8 em ISO C17 sem \texttt{malloc} e Zero-FP guiado exclusivamente pelas regras p\'ublicas da Base~XVI do \texttt{AO90} ($41$ prefixos UTF-8 can\^onicos por busca bin\'aria exata) em passagem \'unica n\~ao expansiva. Seis provas \texttt{Z3 5.5.0} (\texttt{2 SAT + 4 UNSAT}) exibem defeitos da remo\c{c}\~ao cega e certificam disjun\c{c}\~ao das a\c{c}\~oes, completude de \texttt{sub-}/\texttt{inter-}, seguran\c{c}a de \emph{buffer} com isolamento de radicais encadeados ($\text{out\_len} \le \text{in\_len}$) e idempot\^encia UTF-8 de caixa. O \texttt{ISA Gate v1.2} certifica \textbf{\texttt{0 FP/FMA/DIV/CHK/ABI/EVEX}} em \texttt{MSVC 19.50} e \texttt{GCC 13.3.0} (\texttt{FNV-64 = 0x1c0b6f6b8b14f0be}). Os \texttt{24/24} testes UTF-8 do \texttt{AO90} e \texttt{10.000} fluxos de \emph{fuzzing} com can\'arios passam; sobre $132{,}93\,\text{KiB}$ ($r=15$, N\'ucleo~2), a TU atinge \textbf{$4{,}38\times$} no MSVC ($9.521{,}7\to 2.175{,}0\,\text{ns/KiB}$, $\approx 449\,\text{MiB/s}$, $\text{rIQR}=1{,}91\%$) e \textbf{$4{,}69\times$} no GCC ($9.429{,}9\to 1.988{,}7\,\text{ns/KiB}$, $\approx 491\,\text{MiB/s}$, $\text{rIQR}=3{,}60\%$).}
+  {Licensed under CC BY 4.0. Companion MIT C17 + Z3 artifact and PT-BR edition in the same repository: \url{https://github.com/merun-labs/ptbr-dehyphen-ao90-c17}.}
+
+\section{Introduction and Problem Formulation}
+Multi-column official gazettes (\emph{Di\'ario Oficial}) wrap long Portuguese words with end-of-line hyphens. Downstream search indexing and plain-language scoring under Law No.\ 15.263/2025~\cite{lei15263} break when \mbox{\emph{admi-}\texttt{\textbackslash n}\emph{nistra\c{c}\~ao}} remains split, yet stripping every line-break hyphen corrupts Portuguese Orthographic Agreement of 1990 (\texttt{AO90}, Base~XVI~\cite{ao90}) compounds. Using exclusively open, statutory AO90 rules (zero proprietary lexicon), we build a single-pass UTF-8 deterministic C17 normalizer verified in \texttt{Z3}.
+
+\section{Deterministic Zero-FP ISO C17 Design and \texttt{Z3 5.5.0} Proofs}
+\label{sec:design}
+The isolated TU (\texttt{src/dehyphen\_ao90\_tu.c}) decodes ASCII and two-byte UTF-8 Portuguese letters (\texttt{0xC3 0x80..0xBF}, folding diacritics to base vowels for hiatal boundary checks such as \emph{auto-\^onibus}) and searches $41$ sorted public AO90 Base~XVI stems partitioned into four classes: (1)~vowel-ending productive prefixes (\mbox{\emph{auto-}}, \mbox{\emph{anti-}}, \mbox{\emph{micro-}}, \mbox{\emph{infra-}}, \mbox{\emph{extra-}}, \dots): keep hyphen before \texttt{h} or identical base vowel, double \texttt{r}/\texttt{s} (\texttt{DOUBLE\_RS}), otherwise join; (2)~\mbox{\emph{hiper-}}/\mbox{\emph{inter-}}/\mbox{\emph{super-}}: keep before \texttt{h}/\texttt{r}; (3)~\mbox{\emph{sub-}}: keep before \texttt{b}/\texttt{h}/\texttt{r}; and (4)~autonomous or tonic accented prefixes (\mbox{\emph{ex-}}, \mbox{\emph{sem-}}, \mbox{\emph{vice-}}, \mbox{\emph{al\'em-}}, \mbox{\emph{aqu\'em-}}, \mbox{\emph{rec\'em-}}, \mbox{\emph{p\'os-}}, \mbox{\emph{pr\'e-}}, \mbox{\emph{pr\'o-}}, \mbox{\emph{guarda-}}, \mbox{\emph{porta-}}, \mbox{\emph{beija-}}), distinguishing tonic \emph{pr\'e-escola} from unstressed \emph{promover}/\emph{predeterminar}. Every break consumes $\ge 2$ bytes and emits $\le 1$ byte ($\text{out\_len} \le \text{in\_len}$).
+
+\par\smallskip\noindent
+\begin{minipage}{\linewidth}
+\centering
+\refstepcounter{table}\label{tab:z3}
+{\footnotesize\textbf{Table~\thetable:} \texttt{Z3 5.5.0} formal verification suite (\texttt{verify\_dehyphen\_z3.py}): \texttt{2 SAT + 4 UNSAT} discharged in $28.8\,\text{ms}$~\cite{demoura2008z3}.\par}
+\vspace{2pt}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lll>{\raggedright\arraybackslash}p{6.3cm}@{}}
+\toprule
+\# & Theorem / Defect & Status & Concrete Witness or Proven Invariant \\
+\midrule
+P1 & Blind strip corrupts AO90 & \texttt{SAT} & Identical vowel \texttt{'o'+'o'} needs \texttt{KEEP}, not \texttt{JOIN} \\
+P2 & Missing \texttt{r}/\texttt{s} assimilation & \texttt{SAT} & \texttt{right[0]='r'} needs \texttt{DOUBLE\_RS} (\emph{autorretrato}) \\
+P3 & Vowel-prefix rule disjointness & \texttt{UNSAT} & \texttt{KEEP} ($\{h,v\}$) and \texttt{DOUBLE} ($\{r,s\}$) are disjoint \\
+P4 & \texttt{sub-}/\texttt{inter-} completeness & \texttt{UNSAT} & Exact \texttt{KEEP} on $\{b,h,r\}$ (\texttt{sub}) and $\{h,r\}$ (\texttt{inter}) \\
+P5 & Buffer \& chained-stem reset & \texttt{UNSAT} & $\text{out\_len} \le \text{in\_len}$ and \texttt{in\_word=0} isolates chained stems \\
+P6 & UTF-8 case-fold idempotence & \texttt{UNSAT} & ASCII and UTF-8 \texttt{0xC3} folds are strictly idempotent \\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\par\smallskip
+
+\noindent\textbf{Six-Class Static \texttt{ISA Gate v1.2} and Cross-OS Bit-Exact Parity.} Compiling the isolated translation unit (\path{src/dehyphen_ao90_tu.c}) under \texttt{MSVC 19.50} (\texttt{/O2 /std:c17 /W4 /WX /fp:precise}) and \texttt{GCC 13.3.0} (\texttt{-O2 -std=c17 -Wall -Wextra -Werror -ffp-contract=off}) produced zero warnings and passed our six-class static disassembly audit~\cite{morbeck2026znd06} (\texttt{dumpbin /disasm} and \texttt{objdump -d -M intel}): \textbf{\texttt{0 FP / 0 FMA / 0 DIV / 0 CHK / 0 EVEX}} on both toolchains ($n_{\mathrm{ABI}}=0/0$; complete \texttt{.text} footprint across 7 C functions (3 ELF symbols post-inlining on GCC): $1{,}878\,\text{B}$ MSVC, $2{,}375\,\text{B}$ GCC; $0$ heap allocations inside the TU). Across Windows~11 and Linux~WSL2 on identical AMD Zen~2 silicon, all \texttt{L2} adversarial/fuzz self-tests passed and the deterministic output hash matched bit-for-bit (\texttt{FNV-64} \path{0x1c0b6f6b8b14f0be}).
+
+
+\section{Cross-OS ABBA Evaluation and Microarchitectural Analysis}
+\label{sec:eval}
+All \texttt{24/24} UTF-8 \texttt{AO90} Base~XVI orthographic tests, the fail-closed capacity guard, and \texttt{10,000/10,000} canary-guarded \texttt{L2} fuzz streams passed (\emph{administra\c{c}\~ao}, \emph{micro-ondas}, \emph{auto-\^onibus}, \emph{anti-higi\^enico}, \emph{autorretrato}/\emph{AUTORRETRATO}, \emph{antissocial}/\emph{ANTISSOCIAL}, \emph{pr\'e-escola} vs.\ \emph{predeterminar}, \emph{p\'os-gradua\c{c}\~ao} vs.\ \emph{promover}, \emph{ex-vice-presidente}, \emph{p\'os-autorretrato}). On a $136{,}125\,\text{B}$ UTF-8 corpus ($1{,}875$ joins, $3{,}000$ kept hyphens, $750$ \texttt{r}/\texttt{s} assimilations; $60$ passes per ABBA half-block, $r=15$, Core~2), inlining the ASCII fast-path and deciding breaks directly from the first right-hand UTF-8 codepoint outperforms the heap-allocating linear-scan baseline by \textbf{$4.38\times$} on MSVC ($2{,}175.0\,\text{ns/KiB}$, $\approx 449\,\text{MiB/s}$, $\text{rIQR}=1.91\%$) and \textbf{$4.69\times$} on GCC ($1{,}988.7\,\text{ns/KiB}$, $\approx 491\,\text{MiB/s}$, $\text{rIQR}=3.60\%$).
+
+\par\smallskip\noindent
+\begin{minipage}{\linewidth}
+\centering
+\refstepcounter{table}\label{tab:abba}
+{\footnotesize\textbf{Table~\thetable:} Cross-OS ABBA paired evaluation ($r{=}15$, Core~2, AMD Ryzen 9 3950X Zen~2; exact $2^{15}$ Wilcoxon $p{=}6.10\times 10^{-5}$, $|\delta|{=}1.00$).\par}
+\vspace{2pt}
+\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Toolchain / OS & Base \texttt{p50} & Cand \texttt{p50} & Cand \texttt{max} & Median Ratio & 95\% Boot.\ CI & rIQR & \texttt{.text} (B) \\
+\midrule
+\texttt{MSVC 19.50} (Win 11) & $9{,}521.69$ & $2{,}175.00$ & $2{,}284.63$ & \textbf{$4.38\times$} & $[4.33,\,4.40]$ & $1.91\%$ & $1{,}878$ \\
+\texttt{GCC 13.3.0} (WSL2) & $9{,}429.87$ & $1{,}988.65$ & $3{,}375.49$ & \textbf{$4.69\times$} & $[4.62,\,4.75]$ & $3.60\%$ & $2{,}375$ \\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\par\smallskip
+
+\par\smallskip\noindent
+\begin{minipage}{\linewidth}
+\centering
+\resizebox{0.96\linewidth}{!}{%
+\begin{tikzpicture}[x=1mm,y=1mm]
+  \node[font=\footnotesize\bfseries,anchor=west] at (0,35.0) {Cross-OS ABBA Median Latency (ns/KiB, lower is better; AMD Zen~2, $r=15$)};
+  \draw[gray!60,thin] (0,6) -- (110,6);
+  \draw[gray!60,thin] (0,6) -- (0,30);
+  \fill[gray!65!black] (12,6) rectangle (28,27.5);
+  \node[font=\scriptsize,anchor=south] at (20,27.9) {9,521.7};
+  \fill[blue!65!black] (31,6) rectangle (47,10.91);
+  \node[font=\scriptsize,anchor=south] at (39,11.31) {2,175.0};
+  \node[font=\scriptsize,anchor=north] at (29.5,5.2) {MSVC 19.50 (Win 11)};
+
+  \fill[gray!65!black] (64,6) rectangle (80,27.29);
+  \node[font=\scriptsize,anchor=south] at (72,27.69) {9,429.9};
+  \fill[teal!70!black] (82,6) rectangle (98,10.49);
+  \node[font=\scriptsize,anchor=south] at (90,10.89) {1,988.7};
+  \node[font=\scriptsize,anchor=north] at (81.0,5.2) {GCC 13.3.0 (WSL2)};
+
+  \fill[gray!65!black] (113,25) rectangle (117,28); \node[font=\scriptsize,anchor=west] at (118,26.5) {Baseline};
+  \fill[blue!65!black] (113,19) rectangle (117,22); \node[font=\scriptsize,anchor=west] at (118,20.5) {Zero-FP C17 (MSVC)};
+  \fill[teal!70!black] (113,13) rectangle (117,16); \node[font=\scriptsize,anchor=west] at (118,14.5) {Zero-FP C17 (GCC)};
+\end{tikzpicture}}
+\vspace{1pt}
+\refstepcounter{figure}\label{fig:abba}
+{\footnotesize\textbf{Figure~\thefigure:} Paired median latency (ns/KiB) comparing baseline vs.\ isolated Zero-FP ISO C17 TU across both toolchains on Zen~2.\par}
+\end{minipage}
+\par\smallskip
+
+\section{Related Work, Threats to Validity, and Artifact Appendix}
+\noindent\textbf{Related Work.} Deterministic finite-state lexicons (DAFSA~\cite{daciuk2000incremental}) and rule-based post-OCR normalization are classical tools in computational linguistics. Our contribution isolates the public statutory AO90 Base~XVI UTF-8 decision table into a $<2.4\,\text{KiB}$ Zero-FP ISO C17 kernel with SMT-verified non-expansion and rule disjointness.
+
+\noindent\textbf{Threats to Validity.}
+\textbf{Construct:} Measurements evaluate deterministic in-memory kernel latency, worst-case block tails (\texttt{max}), bit-exact parity, and SMT invariants rather than disk or network I/O.
+\textbf{Internal:} Windows DPC/DVFS jitter and WSL2 virtualized timer overhead are controlled via palindromic ABBA interleaving ($r=15$), Core~2 affinity, adequate batch windows, and anti-DCE checksum sinks~\cite{hoefler2015scientific,morbeck2026znd01,morbeck2026znd03}.
+\textbf{External:} Both toolchains ran on AMD Zen~2 x86-64; ARM64/RISC-V scalar latencies may differ while integer parity remains identical by ISO C17 semantics.
+\textbf{Conclusion:} Non-parametric Bootstrap CIs ($B=4{,}000$), exact $2^{15}$ Wilcoxon signed-rank $p$-values on $\ln(B_i/C_i)$, and Cliff's $\delta$ require zero Gaussian assumptions; all cross-compiler and OS dispersion trade-offs are reported verbatim.
+
+{\raggedright\noindent\textbf{Artifact Appendix (AEC).} MIT repository: \url{https://github.com/merun-labs/ptbr-dehyphen-ao90-c17}. Includes \path{src/dehyphen_ao90_tu.c}, \path{src/bench_dehyphen.c}, \path{verify_dehyphen_z3.py}, \path{Makefile}, \path{build_msvc.bat}, and archived assembly/statistical logs in \path{results/}. Single-command reproduction (\texttt{make test} on Linux, \path{build_msvc.bat} on Windows; requires \texttt{z3-solver}) finishes in $< 30\,\text{s}$, verifying all six \texttt{Z3} proofs (Table~\ref{tab:z3}), the \texttt{L2} adversarial/fuzz suites, the $15$ paired ABBA runs underlying Table~2 and Figure~\ref{fig:abba}, and bit-exact \texttt{FNV-64} parity (\path{0x1c0b6f6b8b14f0be}).\par}
+
+\begin{thebibliography}{9}
+\footnotesize\setlength{\itemsep}{1pt}
+\bibitem{demoura2008z3} L.~de~Moura and N.~Bj{\o}rner, ``Z3: An Efficient SMT Solver,'' in \emph{Proc.\ TACAS}, LNCS 4963, pp.~337--340, 2008.
+\bibitem{hoefler2015scientific} T.~Hoefler and R.~Belli, ``Scientific Benchmarking of Parallel Computing Systems: Twelve Ways to Tell the Masses When Reporting Performance Results,'' in \emph{Proc.\ ACM/IEEE SC15}, pp.~1--12, 2015.
+\bibitem{morbeck2026znd01} R.~Morbeck, ``An Adversarial Benchmarking Protocol for Low-Level C/SIMD Systems,'' Merun Labs, Technical Preprint ZND-01, 2026. DOI: \href{https://doi.org/10.5281/zenodo.25294442}{\texttt{10.5281/zenodo.25294442}}.
+\bibitem{morbeck2026znd03} R.~Morbeck, ``Statistical Reproducibility Under OS Scheduler Noise: Quantifying Core Affinity, Tail Latencies (p50/p99 vs.\ IQR), and Parametric Breakdown Across Windows and Linux,'' Merun Labs, Technical Preprint ZND-03, 2026. DOI: \href{https://doi.org/10.5281/zenodo.25305914}{\texttt{10.5281/zenodo.25305914}}.
+\bibitem{morbeck2026znd06} R.~Morbeck, ``Static Assembly Gates (ISA Gates) for Bit-Exact Reproducibility in Zero-FP C17 Libraries,'' Merun Labs, Technical Preprint ZND-06, 2026. DOI: \href{https://doi.org/10.5281/zenodo.25294687}{\texttt{10.5281/zenodo.25294687}}.
+\bibitem{daciuk2000incremental} J.~Daciuk, S.~Mihov, B.~W.~Watson, and R.~E.~Watson, ``Incremental Construction of Minimal Acyclic Finite-State Automata,'' \emph{Computational Linguistics}, vol.~26, no.~1, pp.~3--16, 2000.
+\bibitem{ao90} Brazil, ``Decree No.\ 6.583, of September 29, 2008 (Portuguese Language Orthographic Agreement of 1990),'' \emph{Di\'ario Oficial da Uni\~ao}, Sept.\ 30, 2008.
+\bibitem{lei15263} Brazil, ``Law No.\ 15.263, of November 14, 2025 (National Plain Language Policy),'' \emph{Di\'ario Oficial da Uni\~ao}, Nov.\ 17, 2025.
+\end{thebibliography}
+\end{document}

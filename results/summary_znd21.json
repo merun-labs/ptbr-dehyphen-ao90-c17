@@ -1,0 +1,95 @@
+{
+  "code": "ZND-21",
+  "slug": "ptbr-dehyphen-ao90-c17",
+  "z3_lines": [
+    "Z3_VERSION=5.5.0 ELAPSED_MS=28.8",
+    "  P1 | SAT   | Blind hyphen strip corrupts AO90    | vowel 'o'+'o' requires KEEP_HYPHEN (1), naive strips to JOIN (0)",
+    "  P2 | SAT   | Missing AO90 r/s doubling defect    | right[0]='r' requires DOUBLE_RS (2), naive produces wrong phonetic join",
+    "  P3 | UNSAT | AO90 vowel-prefix rule disjointness | KEEP ({h, lv}) and DOUBLE ({r, s}) are strictly disjoint",
+    "  P4 | UNSAT | AO90 sub-/inter- rule completeness  | Exact KEEP on {b,h,r} for sub- and {h,r} for r-ending prefixes",
+    "  P5 | UNSAT | Non-expanding buffer & stem reset   | out_len <= in_len & in_word=0 isolates chained compound stems",
+    "  P6 | UNSAT | UTF-8/ASCII case-fold idempotence   | ASCII & UTF-8 0xC3 0x80..0x9E folds are strictly idempotent",
+    "Z3_SUITE_PASS=6/6 (2 SAT + 4 UNSAT)"
+  ],
+  "msvc": {
+    "fnv64": "0x1c0b6f6b8b14f0be",
+    "text_bytes": 1878,
+    "rdata_bytes": 886,
+    "funcs": 7,
+    "isa": {
+      "FP": 0,
+      "FMA": 0,
+      "DIV": 0,
+      "CHK": 0,
+      "ABI": 0,
+      "EVEX": 0,
+      "INSNS": 613
+    },
+    "meta": [
+      "AO90_SUITE=24/24 CAP_GUARD=1 FUZZ_L2=10000/10000",
+      "PARITY_OK in_bytes=136125 out_bytes=128625 joins=1875 keeps=3000 doubles=750 fnv64=0x1c0b6f6b8b14f0be"
+    ],
+    "stats": {
+      "n": 15,
+      "base_med_ns": 9521.69,
+      "base_p95_ns": 9672.03,
+      "base_max_ns": 9672.03,
+      "cand_med_ns": 2175.0,
+      "cand_p95_ns": 2284.63,
+      "cand_max_ns": 2284.63,
+      "cand_riqr_pct": 1.495632183908055,
+      "base_riqr_pct": 1.288531762743804,
+      "speedup_med": 4.3763973082698415,
+      "ratio_min": 4.167913403920984,
+      "ratio_max": 4.421680033063839,
+      "riqr_pct": 1.9119412114930223,
+      "ci95_lo": 4.330263200121032,
+      "ci95_hi": 4.400830597230102,
+      "pos": 15,
+      "neg": 0,
+      "cliff_delta": 1.0,
+      "wilcoxon_w_pos": 120.0,
+      "p_exact": 6.103515625e-05
+    }
+  },
+  "gcc": {
+    "fnv64": "0x1c0b6f6b8b14f0be",
+    "text_bytes": 2375,
+    "funcs": 3,
+    "isa": {
+      "FP": 0,
+      "FMA": 0,
+      "DIV": 0,
+      "CHK": 0,
+      "ABI": 0,
+      "EVEX": 0,
+      "INSNS": 466
+    },
+    "meta": [
+      "AO90_SUITE=24/24 CAP_GUARD=1 FUZZ_L2=10000/10000",
+      "PARITY_OK in_bytes=136125 out_bytes=128625 joins=1875 keeps=3000 doubles=750 fnv64=0x1c0b6f6b8b14f0be"
+    ],
+    "stats": {
+      "n": 15,
+      "base_med_ns": 9429.87,
+      "base_p95_ns": 10932.94,
+      "base_max_ns": 10932.94,
+      "cand_med_ns": 1988.65,
+      "cand_p95_ns": 3375.49,
+      "cand_max_ns": 3375.49,
+      "cand_riqr_pct": 3.972544188268411,
+      "base_riqr_pct": 11.204396243002304,
+      "speedup_med": 4.690292315064693,
+      "ratio_min": 3.216724090428353,
+      "ratio_max": 5.241469461347757,
+      "riqr_pct": 3.6006526381998203,
+      "ci95_lo": 4.6217503970575935,
+      "ci95_hi": 4.747526993281559,
+      "pos": 15,
+      "neg": 0,
+      "cliff_delta": 1.0,
+      "wilcoxon_w_pos": 120.0,
+      "p_exact": 6.103515625e-05
+    }
+  }
+}

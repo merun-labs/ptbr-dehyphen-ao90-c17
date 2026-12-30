@@ -1,0 +1,30 @@
+{
+  "title": "ptbr-dehyphen-ao90-c17: Deterministic UTF-8 Post-OCR Dehyphenation and AO90 Normalization in Brazilian Portuguese via Zero-Malloc ISO C17 and Z3",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "version": "1.0.0",
+  "license": "cc-by-4.0",
+  "creators": [
+    {
+      "name": "Morbeck, R.",
+      "affiliation": "Merun Labs, Brasília, DF, Brazil",
+      "orcid": "0009-0009-8291-4263"
+    }
+  ],
+  "keywords": [
+    "Post-OCR Normalization",
+    "Dehyphenation",
+    "AO90 Portuguese Orthography",
+    "UTF-8 Automata",
+    "Z3 SMT",
+    "ISO C17"
+  ],
+  "description": "Line-wrap hyphens in scanned Brazilian public documents cause systematic post-OCR corruption: naive regex stripping destroys legitimate AO90 compounds (micro-ondas, anti-higienico), misses accented vowel boundaries (auto-onibus), confuses tonic accented prefixes (pre-escola) with unstressed syllables (promover), corrupts uppercase headers or chained wraps (AUTO-RETRATO, ex-vice-presidente), and omits phonetic r/s assimilation (autorretrato, antissocial). We present a zero-malloc, Zero-FP ISO C17 UTF-8 dehyphenator driven exclusively by open/public AO90 Base XVI prefix rules (41 canonical UTF-8 stems via binary search) in a single non-expanding pass with fail-closed capacity checking. Six Z3 5.5.0 proofs (2 SAT + 4 UNSAT) exhibit blind-stripping defects and prove disjointness of KEEP vs DOUBLE_RS actions, sub-/inter- completeness, buffer non-expansion with chained-stem reset (out_len <= in_len), and UTF-8/ASCII case-fold idempotence. Six-class ISA Gate v1.2 certifies 0 FP/FMA/DIV/CHK/ABI/EVEX on MSVC 19.50 and GCC 13.3.0 with bit-exact parity (0x1c0b6f6b8b14f0be). All 24/24 UTF-8 AO90 test cases and 10,000/10,000 canary-guarded fuzz inputs pass; on a 132.93 KiB corpus (r=15, Core 2), our TU achieves 4.38x on MSVC (9521.7 to 2175.0 ns/KiB, rIQR 1.91%) and 4.69x on GCC (9429.9 to 1988.7 ns/KiB, rIQR 3.60%).",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/merun-labs/ptbr-dehyphen-ao90-c17",
+      "relation": "isSupplementedBy",
+      "resource_type": "software"
+    }
+  ]
+}
